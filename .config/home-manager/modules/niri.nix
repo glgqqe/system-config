@@ -9,25 +9,77 @@
         { command = [ "systemctl" "--user" "start" "spotifyd" ]; }
       ];
       hotkey-overlay.skip-at-startup = true;
-	  prefer-no-csd = true;
-	  xwayland-satellite.enable = true; 
-	  xwayland-satellite.path = "/run/current-system/sw/bin/xwayland-satellite";
-	  input = {
-	  	keyboard = {
-	  		xkb.layout = "us,ru";
-	  		xkb.options = "grp:caps_toggle,caps:none";
-	  	};
-	  	trackpoint = {
-	  		enable = true;
-	  		accel-speed = -0.4;
-	  	};
-	  	touchpad = {
-	  		scroll-method = "two-finger";
-	  		enable = true;
-	  		scroll-factor = 1.0;
-	  	};
-	  };
-	  cursor.hide-when-typing = true;
+      prefer-no-csd = true;
+      xwayland-satellite.enable = true; 
+      xwayland-satellite.path = "/run/current-system/sw/bin/xwayland-satellite";
+      input = {
+         keyboard = {
+             xkb.layout = "us,ru";
+             xkb.options = "grp:caps_toggle,caps:none";
+         };
+         trackpoint = {
+             enable = true;
+             accel-speed = -0.4;
+         };
+         touchpad = {
+             scroll-method = "two-finger";
+             enable = true;
+             scroll-factor = 1.0;
+         };
+      };
+      cursor.hide-when-typing = true;
+
+      animations = {
+        slowdown = 1.0;
+
+        window-open = {
+          kind.spring = {
+            damping-ratio = 0.55; 
+            stiffness = 950;
+            epsilon = 0.0001;
+          };
+        };
+
+        window-close = {
+          kind.spring = {
+            damping-ratio = 0.75;
+            stiffness = 800;
+            epsilon = 0.0001;
+          };
+        };
+
+        window-movement = {
+          kind.spring = {
+            damping-ratio = 0.65;
+            stiffness = 750;
+            epsilon = 0.0001;
+          };
+        };
+
+        window-resize = {
+          kind.spring = {
+            damping-ratio = 0.7;
+            stiffness = 850;
+            epsilon = 0.0001;
+          };
+        };
+
+        workspace-switch = {
+          kind.spring = {
+            damping-ratio = 0.8;
+            stiffness = 550;
+            epsilon = 0.0001;
+          };
+        };
+
+        config-notification-open-close = {
+          kind.spring = {
+            damping-ratio = 0.65;
+            stiffness = 800;
+            epsilon = 0.0001;
+          };
+        };
+      };
 
       binds = {
         "Mod+Q" = {
@@ -55,26 +107,26 @@
         "Mod+Comma".action.consume-window-into-column = [ ];
         "Mod+Period".action.expel-window-from-column = [ ];
         "Mod+V" = {
-        	action.spawn-sh = "noctalia msg panel-toggle clipboard";
-        	repeat = false;
+            action.spawn-sh = "noctalia msg panel-toggle clipboard";
+            repeat = false;
         };
         "Mod+N".action.spawn-sh = "noctalia msg settings-open";
         "XF86Display" = {
-        	action.power-off-monitors = [ ];
-        	repeat = false;	
+            action.power-off-monitors = [ ];
+            repeat = false;    
         };
-		"XF86AudioMute".action.spawn-sh = "noctalia msg volume-mute";
-		"XF86AudioLowerVolume".action.spawn-sh = "noctalia msg volume-down";
-		"XF86AudioRaiseVolume".action.spawn-sh = "noctalia msg volume-up";
-		"XF86MonBrightnessDown".action.spawn-sh = "noctalia msg brightness-down all";
-		"XF86MonBrightnessUp".action.spawn-sh = "noctalia msg brightness-up all";
-		"XF86AudioMicMute".action.spawn-sh = "noctalia msg mic-mute";
-		"XF86Search".action.spawn-sh = "noctalia msg media toggle";
-		"XF86LaunchA".action.spawn-sh = "noctalia msg media previous";
-		"XF86Explorer".action.spawn-sh = "noctalia msg media next";
-		"Mod+Alt+L".action.spawn-sh = "noctalia msg session lock";
-		"Ctrl+Alt+Delete".action.spawn-sh = "noctalia msg panel-toggle session";
-			
+        "XF86AudioMute".action.spawn-sh = "noctalia msg volume-mute";
+        "XF86AudioLowerVolume".action.spawn-sh = "noctalia msg volume-down";
+        "XF86AudioRaiseVolume".action.spawn-sh = "noctalia msg volume-up";
+        "XF86MonBrightnessDown".action.spawn-sh = "noctalia msg brightness-down all";
+        "XF86MonBrightnessUp".action.spawn-sh = "noctalia msg brightness-up all";
+        "XF86AudioMicMute".action.spawn-sh = "noctalia msg mic-mute";
+        "XF86Search".action.spawn-sh = "noctalia msg media toggle";
+        "XF86LaunchA".action.spawn-sh = "noctalia msg media previous";
+        "XF86Explorer".action.spawn-sh = "noctalia msg media next";
+        "Mod+Alt+L".action.spawn-sh = "noctalia msg session lock";
+        "Ctrl+Alt+Delete".action.spawn-sh = "noctalia msg panel-toggle session";
+            
         "Mod+1".action.focus-workspace = 1;
         "Mod+2".action.focus-workspace = 2;
         "Mod+3".action.focus-workspace = 3;
@@ -110,13 +162,13 @@
         "Mod+Shift+K".action.move-window-up = [ ];
         "Mod+Shift+L".action.move-column-right = [ ];
 
-	"Mod+Shift+Left".action.move-column-left = [ ];
-	"Mod+Shift+Down".action.move-window-down = [ ];
-	"Mod+Shift+Up".action.move-window-up = [ ];
-	"Mod+Shift+Right".action.move-column-right = [ ];
+        "Mod+Shift+Left".action.move-column-left = [ ];
+        "Mod+Shift+Down".action.move-window-down = [ ];
+        "Mod+Shift+Up".action.move-window-up = [ ];
+        "Mod+Shift+Right".action.move-column-right = [ ];
 
-	"Ctrl+Alt+T".action.spawn-sh = "noctalia msg panel-toggle wallpaper";
-	"Ctrl+Alt+Y".action.spawn-sh = "noctalia msg panel-toggle noctalia/wallhaven:browser";
+        "Ctrl+Alt+T".action.spawn-sh = "noctalia msg panel-toggle wallpaper";
+        "Ctrl+Alt+Y".action.spawn-sh = "noctalia msg panel-toggle noctalia/wallhaven:browser";
         "Print".action.screenshot = [ ];
         "Ctrl+Print".action.screenshot-screen = [ ];
         "Alt+Print".action.screenshot-window = [ ];
@@ -132,7 +184,7 @@
         background-color = "transparent";
         focus-ring = {
           enable = true;
-          width = 4;
+          width = 2;
           active.color = "#7fc8ff";
           inactive.color = "#505050";
         };
@@ -160,56 +212,64 @@
           default-window-height.fixed = 787;
         }
         {
-        	matches = [
-        		{ app-id = "discord"; }
-        	];
-        	open-maximized = true;
+            matches = [
+                { app-id = "discord"; }
+            ];
+            open-maximized = true;
         }
         {
-        	matches = [
-        		{ app-id = "firefox"; }
-        	];
-        	open-maximized = true;
+            matches = [
+                { app-id = "firefox"; }
+            ];
+            open-maximized = true;
         }
         {
-        	matches = [
-        		{ app-id = "Spotify"; }
-        	];
-        	open-maximized = true;
+            matches = [
+                { app-id = "Spotify"; }
+            ];
+            open-maximized = true;
         }
         {
-        	matches = [
-        		{ app-id = "org.prismlauncher.PrismLauncher"; }
-        	];
-        	open-floating = true;
-        	default-column-width.fixed = 954;
-        	default-window-height.fixed = 692;
+            matches = [
+                { app-id = "org.prismlauncher.PrismLauncher"; }
+            ];
+            open-floating = true;
+            default-column-width.fixed = 954;
+            default-window-height.fixed = 692;
         }
         {
-        	matches = [
-        		{ title = "Подождите… — Prism Launcher 11.0.3"; }
-        	];
-        	open-floating = true;
-        	default-column-width.fixed = 480;
-        	default-window-height.fixed = 226;
+            matches = [
+                { title = "Подождите… — Prism Launcher 11.0.3"; }
+            ];
+            open-floating = true;
+            default-column-width.fixed = 480;
+            default-window-height.fixed = 226;
         }
         {
-        	matches = [
-        		{ app-id = "libreoffice-writer"; }
-        	];
-        	open-maximized = true;
+            matches = [
+                { app-id = "libreoffice-writer"; }
+            ];
+            open-maximized = true;
         }
         {
-        	matches = [
-        		{ app-id = "org.prismlauncher.PrismLauncher"; }
-        	];
-        	open-maximized = true;
+            matches = [
+                { app-id = "org.prismlauncher.PrismLauncher"; }
+            ];
+            open-maximized = true;
         }
         {
           matches = [
             { app-id = "MuseScore4"; }
           ];
           open-maximized = true;
+        }
+        {
+          matches = [
+            { title = "BedrockOnLinux"; }
+          ];
+          open-floating = true;
+          default-column-width.fixed = 880;
+          default-window-height.fixed = 640;
         }
       ];
 

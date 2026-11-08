@@ -21,7 +21,6 @@
       enable_builtin_templates = true
       builtin_ids = [ "niri", "kitty", "gtk3", "gtk4" ]
     '';
-
   home = {
     username = "glg";
     homeDirectory = "/home/glg";
@@ -47,32 +46,35 @@
       spotifyd
       kitty
       telegram-desktop
+      discord-rpc
+      discord-canary
       nautilus
       xarchiver
       scrcpy
       libsForQt5.qt5ct
       kdePackages.qt6ct
       prismlauncher
-      snapshot
       blanket
-      discord-rpc
-      adwsteamgtk
       libreoffice
       nocturne
       obs-studio
-      opencode
-      ansible
       musescore
       qbittorrent
+      thunar
+      audacity
+      vesktop
+      obsidian
+      screenkey
+      inputs.spotifast.packages."${pkgs.stdenv.hostPlatform.system}".default
+      inputs.hytale-launcher.packages.x86_64-linux.default
+      inputs.horizon.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };
 
   programs.discord = {
-  	enable = true;
-  	package = pkgs.discord.override {
-  		withVencord = true;
-  	};
+    enable = true;
   };
+
   services.spotifyd = {
   	enable = true;
   	settings = {
@@ -82,5 +84,14 @@
   		};
   	};
   };
-
+  xdg.desktopEntries = {
+  spotifast = {
+    name = "Spotifast";
+    exec = "env WAYLAND_DISPLAY= nixGLIntel spotifast";
+    icon = "spotifast";
+    comment = "Spotify client";
+    terminal = false;
+    categories = [ "AudioVideo" "Audio" ];
+  };
+};
 }
