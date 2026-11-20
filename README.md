@@ -11,6 +11,6 @@ TERMINAL = "kitty";
 
 SYSTEM FLAKE = [ happ, zapret ];
 
-USER FLAKE = "niri-flake";
+USER FLAKE = [ niri-flake, horizon-launcher ];
 
 ![my fastfetch](./fastfetch.png)
