@@ -11,7 +11,8 @@
       confirm_os_window_close = 0;
       shell = "zsh";
       hide_window_decorations = "yes";
-      font_family = "JetBrainsMono Nerd Font";
+      font_family = "Monocraft";
+      modify_font = "cell_width 85%";
       "map ctrl+t" = "new_tab";
     };
   };

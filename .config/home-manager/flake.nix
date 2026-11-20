@@ -9,13 +9,13 @@
     };
     niri.url = "github:epireyn/niri-flake";
     niri.inputs.nixpkgs.follows = "nixpkgs";
-    spotifast.url = "github:crmne/spotifast";
-    hytale-launcher.url = "github:Jpyke3/hytale-launcher-nix";
-    horizon.url = "github:forge-sa/horizon-nix";
-    horizon.inputs.nixpkgs.follows = "nixpkgs";
+    horizon = {
+      url = "github:forge-sa/horizon-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, home-manager, niri, hytale-launcher, ... }@inputs: {
+  outputs = { nixpkgs, home-manager, niri, ... } @inputs: {
     homeConfigurations."glg" = home-manager.lib.homeManagerConfiguration {
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
 

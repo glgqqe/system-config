@@ -21,6 +21,9 @@
         "terminal"
         "memory"
       ];
+      load = [
+        "${config.xdg.configHome}/fastfetch/colors.jsonc"
+      ];
     };
   };
 }

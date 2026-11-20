@@ -120,6 +120,8 @@
   cava
   zenity
   inputs.nixgl.packages.${pkgs.system}.nixGLIntel
+  tmux
+  zellij
   ];
 
   fonts.packages = with pkgs; [
@@ -154,6 +156,15 @@
   };
   services.upower.enable = true;
   security.polkit.enable = true;
+
+  security.doas.enable = true;
+  security.sudo.enable = false;
+  security.doas.extraRules = [{
+    users = ["glg"];
+    keepEnv = true;
+    persist = true;
+  }];
+
   services.dbus.enable = true;
   security.rtkit.enable = true;
   services.xserver.enable = true;

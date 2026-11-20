@@ -12,6 +12,7 @@
       prefer-no-csd = true;
       xwayland-satellite.enable = true; 
       xwayland-satellite.path = "/run/current-system/sw/bin/xwayland-satellite";
+      
       input = {
          keyboard = {
              xkb.layout = "us,ru";
@@ -185,8 +186,6 @@
         focus-ring = {
           enable = true;
           width = 2;
-          active.color = "#7fc8ff";
-          inactive.color = "#505050";
         };
         always-center-single-column = true;
       };
@@ -282,16 +281,13 @@
         }
       ];
       debug.honor-xdg-activation-with-invalid-serial = [ ];
-    };
-  };
 
-  xdg.configFile."niri-config".enable = lib.mkForce false;
-  
-  xdg.configFile."niri/config.kdl" = {
-    text = ''
-      ${config.programs.niri.finalConfig}
-        
-      include optional=true "${config.home.homeDirectory}/.config/niri/noctalia.kdl"
-    '';
+      includes = [
+        {
+          path = "${config.home.homeDirectory}/.config/niri/noctalia.kdl";
+          required = false;
+        }
+      ];
+    };
   };
 }

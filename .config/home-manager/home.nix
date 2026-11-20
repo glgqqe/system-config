@@ -65,14 +65,13 @@
       vesktop
       obsidian
       screenkey
-      inputs.spotifast.packages."${pkgs.stdenv.hostPlatform.system}".default
-      inputs.hytale-launcher.packages.x86_64-linux.default
       inputs.horizon.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };
 
   programs.discord = {
     enable = true;
+    settings.withVencord = true;
   };
 
   services.spotifyd = {
@@ -84,14 +83,4 @@
   		};
   	};
   };
-  xdg.desktopEntries = {
-  spotifast = {
-    name = "Spotifast";
-    exec = "env WAYLAND_DISPLAY= nixGLIntel spotifast";
-    icon = "spotifast";
-    comment = "Spotify client";
-    terminal = false;
-    categories = [ "AudioVideo" "Audio" ];
-  };
-};
 }
