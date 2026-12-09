@@ -1,7 +1,7 @@
 ## My NixOS Configuration
 KERNEL = "Linux Zen";
 
-WM = "niri";
+WM = "umbriel";
 
 SH = "zsh"; # with oh-my-zsh
 
@@ -11,6 +11,6 @@ TERMINAL = "kitty";
 
 SYSTEM FLAKE = [ happ, zapret ];
 
-USER FLAKE = [ niri-flake, horizon-launcher ];
+USER FLAKE = [ umbriel, luciole ];
 
 ![my fastfetch](./fastfetch.png)
