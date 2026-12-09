@@ -3,9 +3,9 @@ KERNEL = "Linux Zen";
 
 WM = "umbriel";
 
-SH = "zsh"; # with oh-my-zsh
+SH = "zsh";
 
-USER SHELL = "noctalia"; # v5
+USER SHELL = "noctalia";
 
 TERMINAL = "kitty";
 
