@@ -96,7 +96,7 @@
         "Mod+W".action.spawn = "firefox";
         "Mod+E".action.spawn = "nautilus";
         "Mod+X".action.spawn = "Telegram";
-        "Mod+D".action.spawn = "discord";
+        "Mod+D".action.spawn = "vesktop";
         "Mod+Tab" = {
           action.toggle-overview = [];
           repeat = false;
@@ -213,6 +213,12 @@
         {
             matches = [
                 { app-id = "discord"; }
+            ];
+            open-maximized = true;
+        }
+        {
+            matches = [
+                { app-id = "vesktop"; }
             ];
             open-maximized = true;
         }

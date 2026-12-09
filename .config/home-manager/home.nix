@@ -8,12 +8,13 @@
   };
   
   imports = [
-    inputs.niri.homeModules.niri
-    ./modules/niri.nix
+    inputs.luciole.homeModules.default
+    inputs.umbriel.homeModules.default
     ./modules/zsh/zsh.nix
     ./modules/kitty.nix
     ./modules/fastfetch.nix
     ./modules/vim.nix
+    ./modules/umbriel.nix
   ];
 
   xdg.configFile."noctalia/settings.toml".text = ''
@@ -46,8 +47,6 @@
       spotifyd
       kitty
       telegram-desktop
-      discord-rpc
-      discord-canary
       nautilus
       xarchiver
       scrcpy
@@ -58,22 +57,21 @@
       libreoffice
       nocturne
       obs-studio
-      musescore
       qbittorrent
       thunar
       audacity
-      vesktop
       obsidian
       screenkey
-      inputs.horizon.packages.${pkgs.stdenv.hostPlatform.system}.default
+      qbittorrent
+      vesktop
     ];
   };
 
+  programs.luciole.enable = true;
   programs.discord = {
     enable = true;
     settings.withVencord = true;
   };
-
   services.spotifyd = {
   	enable = true;
   	settings = {

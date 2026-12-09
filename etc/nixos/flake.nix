@@ -18,7 +18,7 @@
         {
           services.zapret-discord-youtube = {
             enable = true;
-            configName = "general(ALT13)";
+            configName = "general (ALT11)";
             gameFilter = "null";
             listGeneral = [ "modrinth.com" "rule34.xxx" ];
             ipsetAll = [ "192.168.1.0/24" "10.0.0.1" ];

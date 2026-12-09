@@ -7,15 +7,11 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    niri.url = "github:epireyn/niri-flake";
-    niri.inputs.nixpkgs.follows = "nixpkgs";
-    horizon = {
-      url = "github:forge-sa/horizon-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    luciole.url = "github:noctalia-dev/luciole/cachix";
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
   };
 
-  outputs = { nixpkgs, home-manager, niri, ... } @inputs: {
+  outputs = { nixpkgs, home-manager, ... } @inputs: {
     homeConfigurations."glg" = home-manager.lib.homeManagerConfiguration {
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
 

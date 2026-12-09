@@ -74,7 +74,15 @@
   nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.settings.auto-optimise-store = true;
-  
+  nix.settings = {
+    extra-substituters = [
+      "https://noctalia.cachix.org"
+    ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
+  };
+
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
   };
@@ -92,7 +100,6 @@
 	btop
 	git
 	wev
-	niri
 	fastfetch
 	zsh
 	lsd
@@ -140,10 +147,13 @@
   systemd.tmpfiles.rules = [ "L+ /var/lib/dbus/machine-id - - - - /etc/machine-id" ];
   services.happ.enable = true;
   services.happ.forceXwayland = true;
+  services.displayManager.gdm = {
+    enable = true;
+  };
+  services.flatpak.enable = true;
   services.power-profiles-daemon.enable = true;
   services.openssh.enable = true;
-  services.displayManager.gdm.enable = true;
-  programs.niri.enable = true;
+  programs.umbriel.enable = true;
   programs.git.enable = true;
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
@@ -168,6 +178,7 @@
   services.dbus.enable = true;
   security.rtkit.enable = true;
   services.xserver.enable = true;
+  services.gvfs.enable = true;
   services.avahi = {
     enable = true;
     nssmdns4 = true;
